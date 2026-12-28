@@ -1,0 +1,18 @@
+// Importa ícone a ícone: o índice do pacote levaria todos eles para o bundle.
+export { default as CalendarPlus } from 'lucide-react-native/icons/calendar-plus'
+export { default as Check } from 'lucide-react-native/icons/check'
+export { default as ChevronLeft } from 'lucide-react-native/icons/chevron-left'
+export { default as ChevronRight } from 'lucide-react-native/icons/chevron-right'
+export { default as Compass } from 'lucide-react-native/icons/compass'
+export { default as ExternalLink } from 'lucide-react-native/icons/external-link'
+export { default as Heart } from 'lucide-react-native/icons/heart'
+export { default as House } from 'lucide-react-native/icons/house'
+export { default as Images } from 'lucide-react-native/icons/images'
+export { default as Search } from 'lucide-react-native/icons/search'
+export { default as Settings } from 'lucide-react-native/icons/settings'
+export { default as Share } from 'lucide-react-native/icons/share-2'
+export { default as Sliders } from 'lucide-react-native/icons/sliders-horizontal'
+export { default as Ticket } from 'lucide-react-native/icons/ticket'
+export { default as Close } from 'lucide-react-native/icons/x'
+// eslint-disable-next-line no-restricted-imports -- só o tipo, nada vai para o bundle
+export type { LucideIcon } from 'lucide-react-native'

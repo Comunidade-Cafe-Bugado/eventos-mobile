@@ -1,0 +1,21 @@
+appId: br.com.cafebugado.eventos
+name: Busca e filtros
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: 'tab-explorar'
+- extendedWaitUntil:
+    visible: '\d+ eventos?'
+    timeout: 30000
+- tapOn: 'Filtros'
+- tapOn: 'Presencial'
+- tapOn: 'Ver eventos'
+- assertVisible: 'Filtros, 1 ativo'
+- tapOn:
+    id: 'search-input'
+- inputText: 'zzzzzz'
+- hideKeyboard
+- assertVisible: 'Nada com esses critérios'
+- tapOn: 'Limpar busca e filtros'
+- assertVisible: '\d+ eventos?'

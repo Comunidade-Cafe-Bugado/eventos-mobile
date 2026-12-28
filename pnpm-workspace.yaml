@@ -1,0 +1,20 @@
+# node_modules sem symlinks: caminhos mais curtos no Windows e menos atrito com Gradle e Metro.
+nodeLinker: hoisted
+
+# Scripts de instalação negados de propósito.
+# - @sentry/cli só serve para enviar source maps, o que o build padrão não faz.
+# - @parcel/watcher é opcional no ferramental e tem binário pré-compilado.
+allowBuilds:
+  '@sentry/cli': false
+  '@parcel/watcher': false
+
+# Dependências transitivas alinhadas às versões do Expo SDK 58.
+overrides:
+  react-dom: 19.3.0
+  '@react-native/metro-config': 0.88.2
+  # Correções de segurança que os pacotes de origem ainda não adotaram. Remova quando adotarem.
+  # css-select 7 traz css-what e domutils corrigidos; só o react-native-svg usa.
+  css-select@5: ^7.0.0
+  glob@>=9 <14.0.6: ^14.0.6
+  minimatch@>=7 <11.0.8: ^11.0.8
+  parse5@7: ^8.1.1

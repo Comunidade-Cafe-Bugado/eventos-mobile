@@ -1,0 +1,74 @@
+# Depois do CI de um merge na main: calcula a versão, compila um APK de teste e cria a release no GitHub.
+# Não envia nada para a Google Play.
+name: Release
+
+# Roda depois do CI, e não no push: assim só commit testado vira versão.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  versao:
+    name: Calcular versão
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.calcular.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - id: calcular
+        run: node scripts/release.js notas.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: notas
+          path: notas.md
+
+  android:
+    name: Android
+    needs: versao
+    if: needs.versao.outputs.version != ''
+    uses: ./.github/workflows/android.yml
+    with:
+      ref: ${{ github.event.workflow_run.head_sha }}
+      version: ${{ needs.versao.outputs.version }}
+      e2e: false
+
+  publicar:
+    name: Criar release
+    needs: [versao, android]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: notas
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
+          VERSAO: ${{ needs.versao.outputs.version }}
+        run: |
+          mv app-release.apk "eventos-cafe-bugado-$VERSAO.apk"
+          gh release create "v$VERSAO" "eventos-cafe-bugado-$VERSAO.apk" \
+            --target "$COMMIT" --title "v$VERSAO" --notes-file notas.md

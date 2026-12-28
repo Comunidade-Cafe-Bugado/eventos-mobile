@@ -23,7 +23,7 @@ Os dados vêm de uma [API pública, somente leitura](https://v3.api.eventoscafeb
 
 Você precisa de:
 
-- [Node.js](https://nodejs.org/) 22.13 ou superior
+- [Node.js](https://nodejs.org/) 22.22.1 ou superior
 - [pnpm](https://pnpm.io/installation) 12
 - [JDK 17 e Android SDK](https://docs.expo.dev/get-started/set-up-your-environment/?platform=android&device=simulated&mode=development-build&buildEnv=local), com `ANDROID_HOME` configurado
 - um emulador aberto ou um aparelho com depuração USB
