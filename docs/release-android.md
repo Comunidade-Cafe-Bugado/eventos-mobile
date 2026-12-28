@@ -58,9 +58,11 @@ Confira as regras no Play Console antes de enviar. As abaixo foram consultadas e
 - [ ] Classificação de conteúdo, textos e capturas de tela.
 - [ ] Teste em aparelho real, com TalkBack e fonte ampliada.
 
-## Base para a política de privacidade
+## Privacidade
 
-O app consulta a API pública e carrega imagens de sites de terceiros, que recebem o endereço IP, como em qualquer acesso à internet. Não pede cadastro nem permissões de calendário, localização, contatos ou arquivos.
+A política está em [PRIVACIDADE.md](../PRIVACIDADE.md). O link para o Play Console e para a tela Sobre é o da `main`: `https://github.com/Comunidade-Cafe-Bugado/eventos-mobile/blob/main/PRIVACIDADE.md`.
+
+Atualize a política e o formulário de segurança dos dados **antes** de lançar qualquer mudança que envie dados novos, como ligar o Sentry, usar análise de uso ou pedir uma permissão.
 
 ## App Links
 

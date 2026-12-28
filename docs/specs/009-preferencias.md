@@ -16,6 +16,7 @@ Como pessoa sensível à luz, quero o tema escuro sempre.
 
 - A escolha vale na hora e continua após reiniciar.
 - O padrão segue o aparelho.
+- A tela Sobre abre a [política de privacidade](../../PRIVACIDADE.md) no navegador.
 
 ## Estados e erros
 
@@ -32,6 +33,7 @@ Como pessoa sensível à luz, quero o tema escuro sempre.
 ## Testes
 
 - `src/features/preferences/__tests__/PreferencesScreen.test.tsx`
+- `src/features/preferences/__tests__/AboutScreen.test.tsx`
 
 ## Pendências
 
