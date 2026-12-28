@@ -14,7 +14,10 @@ name: Início, detalhes e voltar
     visible:
       id: 'event-detail'
     timeout: 15000
-- assertVisible: 'Compartilhar'
+- takeScreenshot: detalhes
+# Em telas pequenas, o botão fica abaixo da dobra.
+- scrollUntilVisible:
+    element: 'Compartilhar'
 - back
 - tapOn:
     id: 'tab-explorar'

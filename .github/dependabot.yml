@@ -26,6 +26,9 @@ updates:
       - dependency-name: '@types/react'
       - dependency-name: 'typescript'
       - dependency-name: 'eslint-config-expo'
+      # O eslint-plugin-react ainda não funciona com o ESLint 10
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directories: ['/', '/.github/actions/*']
