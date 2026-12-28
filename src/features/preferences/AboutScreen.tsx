@@ -14,6 +14,11 @@ import { openExternalUrl } from '@/utils/openUrl'
 const LINKS = [
   { label: 'Conhecer a comunidade', url: 'https://cafebugado.com.br' },
   { label: 'Abrir o portal de eventos', url: env.siteUrl },
+  {
+    // A Google Play exige a política também dentro do aplicativo.
+    label: 'Política de privacidade',
+    url: 'https://github.com/Comunidade-Cafe-Bugado/eventos-mobile/blob/main/PRIVACIDADE.md',
+  },
   { label: 'Ver o código do portal', url: 'https://github.com/Comunidade-Cafe-Bugado/eventos' },
 ]
 
