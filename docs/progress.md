@@ -15,7 +15,7 @@ Atualizado em 28/12/2026.
 | 007 Agenda e compartilhar | Implementada, falta Android | Só testes com módulo simulado                                  |
 | 008 Galeria               | Implementada, falta Android | Testes de tela; álbum real na prévia                           |
 | 009 Preferências          | Implementada, falta Android | Testes de tela e reinício simulado                             |
-| 010 Entrega               | Parcial                     | CI, APK e Maestro passam no GitHub; falta a loja               |
+| 010 Entrega               | Parcial                     | Releases no GitHub; teste fechado em revisão na Google Play    |
 
 ## Verificações de 28/12/2026 (Windows 11, Node 22.23)
 
@@ -40,10 +40,16 @@ A prévia web foi feita em uma cópia temporária, com a API real por um proxy l
 
 Nas specs acima, "falta Android" passa a significar conferência em aparelho real.
 
+## Releases e Google Play (28/12/2026)
+
+- Releases [0.1.0](https://github.com/Comunidade-Cafe-Bugado/eventos-mobile/releases/tag/v0.1.0) e [0.2.0](https://github.com/Comunidade-Cafe-Bugado/eventos-mobile/releases/tag/v0.2.0) publicadas no GitHub pelo workflow `Release`, com APK de teste.
+- AAB 0.2.0 (`versionCode` 2) gerado no EAS, na conta `cafebugado`, que também guarda a chave de envio.
+- Teste interno: o app foi instalado pela Play Store em um aparelho real.
+- Teste fechado (faixa Alpha, só Brasil): enviado para a revisão do Google, ainda sem resposta. O app não está público.
+
 ## Não executado
 
-- **Aparelho real:** agenda, compartilhamento, TalkBack e fonte ampliada.
-- **Workflow `Release`:** só roda depois do primeiro merge na `main`.
+- **Aparelho real:** o app instala, mas ainda não há resultado registrado para agenda, compartilhamento, TalkBack e fonte ampliada.
 
 ## Padronização e CI/CD
 
@@ -59,4 +65,6 @@ Husky, lint-staged e Commitlint testados com commits reais. Os workflows `CI`, `
 ## Próxima ação
 
 1. Conferir em aparelho real: agenda, compartilhamento, botão voltar, TalkBack e fonte ampliada.
-2. Decidir com a comunidade o identificador e o ícone definitivos.
+2. Reunir de 15 a 20 testadores com Android e conta Google.
+3. Depois da aprovação do Google, enviar o convite do teste fechado e manter pelo menos 12 pessoas nele por 14 dias seguidos.
+4. Anotar as opiniões dos testadores e pedir o acesso à produção.

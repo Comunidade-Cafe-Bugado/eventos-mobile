@@ -48,14 +48,14 @@ Antes de gerar, ponha em `eas.json`, no perfil `production`, o `APP_VERSION` igu
 
 Confira as regras no Play Console antes de enviar. As abaixo foram consultadas em 28/12/2026.
 
-- [ ] Conta de desenvolvedor da comunidade (taxa única de US$ 25).
-- [ ] Identificador definitivo. Ele não muda depois do primeiro envio.
+- [x] Conta de desenvolvedor (taxa única de US$ 25). Hoje é uma conta pessoal.
+- [x] Identificador definitivo. Ele não muda depois do primeiro envio.
 - [ ] Assinatura de apps do Google Play ativada e chave de envio guardada.
 - [ ] `targetSdk` 36 ou superior ([regra](https://support.google.com/googleplay/android-developer/answer/11926878)). O SDK 58 usa 36.
 - [ ] Contas pessoais criadas após 13/11/2023: teste fechado com 12 pessoas por 14 dias seguidos ([regra](https://support.google.com/googleplay/android-developer/answer/14151465)).
-- [ ] Política de privacidade publicada em uma URL.
-- [ ] Segurança dos dados: sem cadastro; favoritos e tema ficam no aparelho; se o Sentry for ligado, declarar dados de falha.
-- [ ] Classificação de conteúdo, textos e capturas de tela.
+- [x] Política de privacidade publicada em uma URL.
+- [x] Segurança dos dados: sem cadastro; favoritos e tema ficam no aparelho; se o Sentry for ligado, declarar dados de falha.
+- [x] Classificação de conteúdo, textos e capturas de tela.
 - [ ] Teste em aparelho real, com TalkBack e fonte ampliada.
 
 ## Privacidade
