@@ -9,7 +9,7 @@ O app precisa de versões estáveis e compatíveis entre si. Na data, o `latest`
 ## Decisão
 
 - Expo SDK 58, React Native 0.88.2, React 19.3.0, TypeScript 6.0. São as versões que o `expo install` recomenda.
-- Node 22.22.1 ou superior, mínimo do SDK 58, e pnpm 12.31.0 fixado em `packageManager`.
+- Node 22.22.1 ou superior, mínimo do lint-staged 17 (o SDK 58 pede 22.13), e pnpm 12.31.0 fixado em `packageManager`.
 - Android 7 ou superior, `targetSdk` 36, que atende à exigência da Google Play desde 31/08/2026.
 - `nodeLinker: hoisted`, para caminhos curtos no Windows e menos atrito com Gradle.
 - ESLint 9, a versão usada pelo portal e aceita pela configuração do Expo.
