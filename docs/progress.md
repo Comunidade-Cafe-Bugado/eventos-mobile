@@ -15,7 +15,7 @@ Atualizado em 28/12/2026.
 | 007 Agenda e compartilhar | Implementada, falta Android | Só testes com módulo simulado                                  |
 | 008 Galeria               | Implementada, falta Android | Testes de tela; álbum real na prévia                           |
 | 009 Preferências          | Implementada, falta Android | Testes de tela e reinício simulado                             |
-| 010 Entrega               | Parcial                     | Verificações locais; CI e build nativo não executados          |
+| 010 Entrega               | Parcial                     | CI, APK e Maestro passam no GitHub; falta a loja               |
 
 ## Verificações de 28/12/2026 (Windows 11, Node 22.23)
 
@@ -31,25 +31,32 @@ Atualizado em 28/12/2026.
 
 A prévia web foi feita em uma cópia temporária, com a API real por um proxy local. Ela confere telas e fluxos, mas não substitui o Android.
 
+## Android no GitHub Actions (28/12/2026)
+
+[Execução aprovada](https://github.com/Comunidade-Cafe-Bugado/eventos-mobile/actions/runs/52225510565) do workflow `Android`, em emulador API 34 com tela de 320 x 640:
+
+- APK de release compilado em cerca de 25 minutos.
+- 3 de 3 fluxos do Maestro: navegação e detalhes, busca e filtros, favorito depois de reiniciar.
+
+Nas specs acima, "falta Android" passa a significar conferência em aparelho real.
+
 ## Não executado
 
-- **Build nativo e abertura no Android:** a máquina não tem Android SDK, emulador nem aparelho. Reproduza com `pnpm android`, EAS ou o workflow `Android`.
-- **Maestro:** depende do item anterior. Os arquivos `.maestro/*.yaml` só tiveram a sintaxe YAML conferida.
-- **GitHub Actions:** o repositório remoto ainda não existe.
-- **TalkBack e fonte ampliada:** precisam de aparelho ou emulador.
+- **Aparelho real:** agenda, compartilhamento, TalkBack e fonte ampliada.
+- **Workflow `Release`:** só roda depois do primeiro merge na `main`.
 
 ## Padronização e CI/CD
 
-Husky, lint-staged e Commitlint testados com commits reais em uma cópia do projeto: mensagens fora do padrão, em inglês ou com coautoria são recusadas, e erro de lint bloqueia o commit. O cálculo de versão tem testes. Os workflows só tiveram a sintaxe YAML conferida, porque dependem do repositório no GitHub.
+Husky, lint-staged e Commitlint testados com commits reais. Os workflows `CI`, `CodeQL`, `Pull request` e `Android` passam no GitHub.
 
 ## Riscos
 
-- `pnpm audit` aponta falhas em `domutils` e `css-what` (via `react-native-svg`), `glob` (via Sentry) e `minimatch` (via Expo). As correções são versões maiores, incompatíveis. As duas primeiras afetam SVG com CSS, que o app não usa; as outras são de ferramentas de build. Reveja a cada atualização do SDK.
+- As vulnerabilidades indiretas foram corrigidas com `overrides` em `pnpm-workspace.yaml`, que forçam versões maiores que as pedidas pelos pacotes de origem. Reveja a cada atualização do SDK e remova as que não forem mais necessárias.
+- `react-native-reanimated`, `react-native-worklets` e `react-native-gesture-handler` são dependências indiretas fixadas no `package.json`. Sem isso, o pnpm instala versões que não compilam com o SDK 58. Atualize só com `npx expo install`.
 - `expo-calendar/legacy` pode sair em um SDK futuro. Ver [decisão 005](decisions/005-agenda.md).
 - Início e Explorar baixam cerca de 510 KB de JSON sem compressão (próximos e mapa de tags). Filtros no servidor reduziriam isso.
 
 ## Próxima ação
 
-1. Gerar e abrir o app no Android e rodar `maestro test .maestro`.
-2. Conferir em aparelho: agenda, compartilhamento, botão voltar, TalkBack e fonte ampliada.
-3. Decidir com a comunidade o identificador e o ícone definitivos.
+1. Conferir em aparelho real: agenda, compartilhamento, botão voltar, TalkBack e fonte ampliada.
+2. Decidir com a comunidade o identificador e o ícone definitivos.

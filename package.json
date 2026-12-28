@@ -6,7 +6,7 @@
   "main": "expo-router/entry",
   "packageManager": "pnpm@12.31.0",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.22.1"
   },
   "scripts": {
     "start": "expo start",
