@@ -1,7 +1,6 @@
 import type { ExpoConfig } from 'expo/config'
 
-// Provisório: confirme com a comunidade antes da primeira publicação, pois o
-// identificador não pode ser trocado depois que o app entra na Google Play.
+// Identificador registrado na Google Play. Não troque.
 const ANDROID_PACKAGE = process.env.ANDROID_PACKAGE || 'br.com.cafebugado.eventos'
 
 // O CI informa os dois na release. Fora dele, valem os padrões de desenvolvimento.
@@ -11,6 +10,7 @@ const VERSION_CODE = Number(process.env.APP_VERSION_CODE || 1)
 const config: ExpoConfig = {
   name: 'Eventos Café Bugado',
   slug: 'eventos-mobile',
+  owner: 'cafebugado',
   version: VERSION,
   scheme: 'eventoscafebugado',
   orientation: 'default',
@@ -52,6 +52,7 @@ const config: ExpoConfig = {
       },
     ],
   ],
+  extra: { eas: { projectId: 'b8f91fa4-bdc6-43a0-a58e-d598d6dd80df' } },
   experiments: { typedRoutes: true },
 }
 
