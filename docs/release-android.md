@@ -6,7 +6,7 @@ Nenhum passo publica sozinho. Não há chaves de assinatura no repositório.
 
 | Item               | Onde                                 | Situação                                                                 |
 | ------------------ | ------------------------------------ | ------------------------------------------------------------------------ |
-| Identificador      | `ANDROID_PACKAGE` em `app.config.ts` | Provisório: `br.com.cafebugado.eventos`                                  |
+| Identificador      | `ANDROID_PACKAGE` em `app.config.ts` | Definitivo: `br.com.cafebugado.eventos`                                  |
 | Versão             | `version` e `versionCode`            | Calculadas na release; fora dela, use `APP_VERSION` e `APP_VERSION_CODE` |
 | Variáveis públicas | `.env.example`                       | Tudo com `EXPO_PUBLIC_` fica visível no app                              |
 | Ícone              | `assets/`                            | Recorte do mascote, a aprovar                                            |
@@ -40,7 +40,7 @@ Cada merge na `main` com `feat`, `fix`, `perf` ou mudança incompatível dispara
 
 ## AAB da loja
 
-Cada envio à loja precisa de um `versionCode` maior que o anterior. Defina `APP_VERSION` e `APP_VERSION_CODE` no ambiente `production` do EAS antes de gerar.
+Antes de gerar, ponha em `eas.json`, no perfil `production`, o `APP_VERSION` igual ao da última release. O `versionCode` fica no EAS e aumenta sozinho a cada build.
 
 `npx eas-cli@latest build --platform android --profile production` gera o AAB. O EAS pode criar e guardar a chave de envio; decida antes quem na comunidade será responsável por ela.
 
