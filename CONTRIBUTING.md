@@ -16,7 +16,10 @@ feat/*, fix/*, docs/*...  ──►  develop  ──►  main (gera a release)
 2. Faça commits pequenos no padrão abaixo.
 3. Rode `pnpm verificar`.
 4. Abra o PR para a `develop`. O título segue o mesmo padrão dos commits, porque vira a mensagem final.
-5. Com 1 aprovação e o CI verde, faça squash.
+5. Com 1 aprovação e o CI verde, faça squash. O GitHub apaga a branch sozinho.
+6. Apague também a cópia local: `git switch develop && git pull --prune && git branch -D feat/filtro-por-estado`.
+
+Só a `main` e a `develop` são permanentes. Não reaproveite uma branch depois do merge: crie outra.
 
 A `main` só recebe PRs da `develop`, com 2 aprovações e **merge commit**. Não use squash nela: os históricos se separam e a versão deixa de ser calculada certo.
 
@@ -80,6 +83,7 @@ ESLint e Prettier cuidam de formato, ordem de imports e tipos. As convenções q
 | Verificações obrigatórias | Lint, Testes, Build, Auditoria de Segurança e Mensagens | As mesmas e Origem do PR |
 | Conversas resolvidas      | Sim                                                     | Sim                      |
 | Push direto e force push  | Bloqueados                                              | Bloqueados               |
+| Exclusão da branch        | Bloqueada                                               | Bloqueada                |
 
 Só Owners da organização mudam essas regras, em **Settings** > **Rules**.
 
