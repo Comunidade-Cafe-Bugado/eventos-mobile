@@ -1,0 +1,25 @@
+appId: br.com.cafebugado.eventos
+name: Início, detalhes e voltar
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: 'event-card-.*'
+    timeout: 30000
+- tapOn:
+    id: 'event-card-.*'
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: 'event-detail'
+    timeout: 15000
+- assertVisible: 'Compartilhar'
+- back
+- tapOn:
+    id: 'tab-explorar'
+- assertVisible:
+    id: 'search-input'
+- tapOn:
+    id: 'tab-favoritos'
+- assertVisible: 'Nenhum favorito ainda'

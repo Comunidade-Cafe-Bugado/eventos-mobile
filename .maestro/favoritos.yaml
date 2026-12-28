@@ -1,0 +1,24 @@
+appId: br.com.cafebugado.eventos
+name: Favorito continua após reiniciar
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: 'favourite-.*'
+    timeout: 30000
+- tapOn:
+    id: 'favourite-.*'
+    index: 0
+- stopApp
+- launchApp
+- tapOn:
+    id: 'tab-favoritos'
+- extendedWaitUntil:
+    visible:
+      id: 'event-card-.*'
+    timeout: 15000
+- tapOn:
+    id: 'favourite-.*'
+    index: 0
+- assertVisible: 'Nenhum favorito ainda'

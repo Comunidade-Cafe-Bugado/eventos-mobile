@@ -1,0 +1,47 @@
+name: Pull request
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  mensagens:
+    name: Mensagens
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # O Dependabot escreve em inglês e não dá para configurar o texto.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Nome da branch
+        env:
+          BRANCH: ${{ github.head_ref }}
+          DESTINO: ${{ github.base_ref }}
+        run: |
+          if [ "$DESTINO" = "main" ]; then exit 0; fi
+          if ! [[ "$BRANCH" =~ ^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)/[a-z0-9][a-z0-9._-]*$ ]]; then
+            echo "::error::Use tipo/nome-curto, em minúsculas. Exemplo: feat/filtro-por-estado"
+            exit 1
+          fi
+      - uses: ./.github/actions/preparar
+      # No squash, o título vira a mensagem do commit na develop.
+      - name: Título do PR
+        env:
+          TITULO: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$TITULO" | pnpm exec commitlint --verbose
+      - name: Commits do PR
+        if: github.base_ref != 'main'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: pnpm exec commitlint --from "$BASE" --to "$HEAD" --verbose

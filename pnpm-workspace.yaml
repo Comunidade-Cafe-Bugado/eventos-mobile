@@ -1,0 +1,14 @@
+# node_modules sem symlinks: caminhos mais curtos no Windows e menos atrito com Gradle e Metro.
+nodeLinker: hoisted
+
+# Scripts de instalação negados de propósito.
+# - @sentry/cli só serve para enviar source maps, o que o build padrão não faz.
+# - @parcel/watcher é opcional no ferramental e tem binário pré-compilado.
+allowBuilds:
+  '@sentry/cli': false
+  '@parcel/watcher': false
+
+# Dependências transitivas alinhadas às versões do Expo SDK 58.
+overrides:
+  react-dom: 19.3.0
+  '@react-native/metro-config': 0.88.2
