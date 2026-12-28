@@ -27,6 +27,7 @@ App Android (Expo SDK 58, React Native, TypeScript) da agenda da Comunidade Caf�
 - Conventional Commits em português do Brasil: `feat(favoritos): adiciona ordenação por data`.
 - Nunca inclua `Co-Authored-By` nem outra atribuição a IA em commits ou PRs.
 - Branch a partir da `develop`; PR para a `develop`. A `main` só recebe a `develop`.
+- Só a `main` e a `develop` são permanentes. Depois do merge, apague a branch, inclusive a local.
 - Não pule hooks com `--no-verify`. Fluxo completo em [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limites

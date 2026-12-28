@@ -1,0 +1,8 @@
+## Novidades
+
+- feat: cria o aplicativo de eventos
+
+## Correções
+
+- fix(deps): corrige as vulnerabilidades das dependências (#3)
+- fix(android): fixa as versões nativas esperadas pelo Expo (#2)
