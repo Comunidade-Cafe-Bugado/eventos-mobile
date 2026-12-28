@@ -14,14 +14,25 @@ const ENTITIES: Record<string, string> = {
   '&amp;': '&',
 }
 
+// Script e estilo saem com o conteúdo. `<+` impede que um "<" solto forme uma tag com o resto.
+const TAG = /<+(?:(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)|(\/?)([a-z][a-z0-9]*)[^>]*>)/gi
+const LINE_BREAK_AFTER = /^(p|div|li|ul|ol|h[1-6])$/
+
+/** Lê as tags em uma só passada: remover em etapas pode montar uma tag nova com as sobras. */
 function htmlToText(value: string): string {
-  return value
-    .replace(/\r\n?/g, '\n')
-    .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '')
-    .replace(/<li\b[^>]*>/gi, '\n- ')
-    .replace(/<br\s*\/?>|<\/(p|div|li|ul|ol|h[1-6])\s*>/gi, '\n')
-    .replace(/<\/?[a-z][^>]*>/gi, '')
-    .replace(/&(nbsp|lt|gt|quot|#39|amp);/g, (entity) => ENTITIES[entity] ?? entity)
+  const source = value.replace(/\r\n?/g, '\n')
+  let text = ''
+  let cursor = 0
+  for (const match of source.matchAll(TAG)) {
+    text += source.slice(cursor, match.index)
+    const [whole, , slash, rawName = ''] = match
+    const name = rawName.toLowerCase()
+    if (name === 'li' && !slash) text += '\n- '
+    else if (name === 'br' || (slash && LINE_BREAK_AFTER.test(name))) text += '\n'
+    cursor = match.index + whole.length
+  }
+  text += source.slice(cursor)
+  return text.replace(/&(nbsp|lt|gt|quot|#39|amp);/g, (entity) => ENTITIES[entity] ?? entity)
 }
 
 const INLINE =
