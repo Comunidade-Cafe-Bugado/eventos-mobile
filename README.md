@@ -13,6 +13,12 @@ Aplicativo Android da agenda de eventos de tecnologia da [Comunidade Café Bugad
 - Agenda, compartilhamento e galeria de fotos
 - Temas claro e escuro
 
+## Instalar
+
+O aplicativo está em teste e ainda não está aberto ao público na Google Play. Para experimentar, baixe o APK da [última versão](https://github.com/Comunidade-Cafe-Bugado/eventos-mobile/releases/latest) no celular Android.
+
+O APK e a versão da Google Play têm assinaturas diferentes. Para trocar um pelo outro, desinstale o primeiro; os favoritos salvos nele se perdem.
+
 ## Tecnologias
 
 Expo, React Native, TypeScript, Expo Router, TanStack Query, Zustand, Zod, Jest e Maestro.
@@ -96,6 +102,10 @@ Alternativas sem EAS e o caminho até a Google Play estão em [docs/release-andr
 ## Documentação
 
 A [wiki](https://github.com/Comunidade-Cafe-Bugado/eventos-mobile/wiki) tem o guia do aplicativo, o ambiente, o processo de publicação e as limitações conhecidas. Junto do código ficam [arquitetura](docs/architecture.md), [API](docs/api.md), [specs](docs/specs/000-product.md), [andamento](docs/progress.md) e [trabalho com IA](docs/ai-workflow.md).
+
+## Privacidade
+
+O aplicativo não pede cadastro, não tem anúncios e não rastreia o uso. Leia a [política de privacidade](PRIVACIDADE.md).
 
 ## Contribuição
 
