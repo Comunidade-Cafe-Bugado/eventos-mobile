@@ -12,7 +12,7 @@ Atualizado em 28/12/2026.
 | 004 Explorar              | Implementada, falta Android | Testes de filtro e paginação; 176 eventos reais na prévia      |
 | 005 Detalhes              | Implementada, falta Android | Testes de tela; evento real e inexistente na prévia            |
 | 006 Favoritos             | Implementada, falta Android | Testes de armazenamento; recarga e falta de servidor na prévia |
-| 007 Agenda e compartilhar | Implementada, falta Android | Só testes com módulo simulado                                  |
+| 007 Agenda e compartilhar | Concluída                   | Testes com módulo simulado; funcionou em aparelho real         |
 | 008 Galeria               | Implementada, falta Android | Testes de tela; álbum real na prévia                           |
 | 009 Preferências          | Implementada, falta Android | Testes de tela e reinício simulado                             |
 | 010 Entrega               | Parcial                     | Releases no GitHub; teste fechado em revisão na Google Play    |
@@ -47,9 +47,21 @@ Nas specs acima, "falta Android" passa a significar conferência em aparelho rea
 - Teste interno: o app foi instalado pela Play Store em um aparelho real.
 - Teste fechado (faixa Alpha, só Brasil): enviado para a revisão do Google, ainda sem resposta. O app não está público.
 
+## Teste em aparelho real (28/12/2026)
+
+Versão 0.2.0 instalada pela Play Store. Funcionaram: pôr na agenda, compartilhar e abrir a política de privacidade pela tela Sobre.
+
+### Opiniões dos testadores
+
+| Aparelho       | Problemas | Encontrar um evento          | Sugestão                           |
+| -------------- | --------- | ---------------------------- | ---------------------------------- |
+| Samsung S24 FE | Nenhum    | Fácil, ainda mais com filtro | Aviso quando entrar um evento novo |
+
+O aviso de evento novo está fora do escopo atual, que não prevê push. Avaliar com a comunidade depois do lançamento.
+
 ## Não executado
 
-- **Aparelho real:** o app instala, mas ainda não há resultado registrado para agenda, compartilhamento, TalkBack e fonte ampliada.
+- **Aparelho real:** botão voltar, TalkBack e fonte ampliada.
 
 ## Padronização e CI/CD
 
@@ -64,7 +76,7 @@ Husky, lint-staged e Commitlint testados com commits reais. Os workflows `CI`, `
 
 ## Próxima ação
 
-1. Conferir em aparelho real: agenda, compartilhamento, botão voltar, TalkBack e fonte ampliada.
+1. Conferir em aparelho real: botão voltar, TalkBack e fonte ampliada.
 2. Reunir de 15 a 20 testadores com Android e conta Google.
 3. Depois da aprovação do Google, enviar o convite do teste fechado e manter pelo menos 12 pessoas nele por 14 dias seguidos.
 4. Anotar as opiniões dos testadores e pedir o acesso à produção.
